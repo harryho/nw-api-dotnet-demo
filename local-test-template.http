@@ -1,0 +1,61 @@
+@API_PORT=5117
+@STAFF_READ_TOKEN=
+@STAFF_WRITE_TOKEN=
+@ADMIN_READ_TOKEN=
+@ADMIN_WRITE_TOKEN=
+
+### Get all customers (using read scope)
+GET http://localhost:{{API_PORT}}/customers
+Authorization: Bearer {{STAFF_READ_TOKEN}}
+
+### Get all customers (using Admin role)
+GET http://localhost:{{API_PORT}}/customers
+Authorization: Bearer {{ADMIN_READ_TOKEN}}
+
+### Get customer by ID (using read scope)
+GET http://localhost:{{API_PORT}}/customers/ALFKI
+Authorization: Bearer {{STAFF_READ_TOKEN}}
+
+### Create new customer (using write scope)
+POST http://localhost:{{API_PORT}}/customers
+Content-Type: application/json
+Authorization: Bearer {{STAFF_WRITE_TOKEN}}
+
+{
+  "customerID": "TESTC",
+  "companyName": "Test Company Ltd",
+  "contactName": "John Doe",
+  "contactTitle": "Manager",
+  "address": "123 Test Street",
+  "city": "Test City",
+  "region": "Test Region",
+  "postalCode": "12345",
+  "country": "Test Country",
+  "phone": "123-456-7890",
+  "fax": "123-456-7891"
+}
+
+### Update customer (using write scope)
+PUT http://localhost:{{API_PORT}}/customers
+Content-Type: application/json
+Authorization: Bearer {{ADMIN_WRITE_TOKEN}}
+
+{
+  "companyName": "Updated Test Company Ltd",
+  "contactName": "Jane Doe",
+  "contactTitle": "Senior Manager",
+  "address": "456 Updated Street",
+  "city": "Updated City",
+  "region": "Updated Region",
+  "postalCode": "54321",
+  "country": "Updated Country",
+  "phone": "987-654-3210",
+  "fax": "987-654-3211"
+}
+
+### Delete customer (using write scope)
+DELETE http://localhost:{{API_PORT}}/customers/TESTC
+Authorization: Bearer {{ADMIN_WRITE_TOKEN}}
+
+### Test unauthorized (no token)
+GET http://localhost:{{API_PORT}}/customers
